@@ -1006,11 +1006,13 @@ $('#setB').onclick=e=>{e.stopPropagation();const s=$('#settings');if(s.hidden){i
 document.addEventListener('click',e=>{const s=$('#settings');if(!s.hidden&&e.target.isConnected&&!e.target.closest('#settings')&&!e.target.closest('#setB'))s.hidden=true;});
 applyLook();
 
+let entered=false; // 수업 시간에 들어오면 웰컴 페이지 → 시작하기를 눌러야 잠금 화면
 function render(){
   const cl=classNow();
   $('#banner').hidden=!!db||view==='welcome'||!!gate||!!cl||authOpen;
   $('#mailB').hidden=!!gate||(!!cl&&!teacher);
   if(authOpen&&!db) return renderAuth();
+  if(cl&&!entered&&!teacher) return renderWelcome();
   if(cl) return renderClassLock(cl);
   if(teacher) return renderTeacher();
   if(gate) return renderGate();
@@ -1308,7 +1310,7 @@ function renderClassLock(cl){
       <div class="qhead"><span class="qnum">${cl.i===0?'AM':cl.i}</span><div><h2>${t('lockT')}</h2><p class="sub">${esc(t('lockN',{p:periodName(cl.i),t:hhmm(cl.end)}))}</p></div></div>
       <ol class="periods">${PERIODS.map(([i,a,b],k)=>`<li class="${k===cl.k?'now':''}"><span>${periodName(i)}</span><span class="tm">${a} – ${b}</span>${k===cl.k?`<b>${t('lockNow')}</b>`:''}</li>`).join('')}</ol>
       <p class="note">${t('lockOpen')}</p>
-      ${unlockOpen?`<form id="unlockForm" class="unlockrow" novalidate><label class="f">${t('unlockL')}<input type="password" id="unlockIn" autocomplete="off" maxlength="20"></label><button class="btn primary" type="submit" ${unlockBusy?'disabled':''}>${t('unlockB')}</button></form><p class="err" role="alert">${esc(unlockMsg)}</p>`
+      ${sb?'':unlockOpen?`<form id="unlockForm" class="unlockrow" novalidate><label class="f">${t('unlockL')}<input type="password" id="unlockIn" autocomplete="off" maxlength="20"></label><button class="btn primary" type="submit" ${unlockBusy?'disabled':''}>${t('unlockB')}</button></form><p class="err" role="alert">${esc(unlockMsg)}</p>`
         :`<button class="btn" id="unlockOpenB">🔑 ${t('unlockAsk')}</button>`}
       ${sb?reqBoxHTML():''}
     </div></section>`;
@@ -1370,7 +1372,7 @@ function renderWelcome(){
   const vid=$('#tutVideo'); const hideVid=()=>{['#wvideo','#howB'].forEach(id=>{const e=$(id);if(e)e.hidden=true;});};
   vid.addEventListener('error',hideVid);
   $('#howB').onclick=()=>{$('#wvideo').scrollIntoView({behavior:'smooth',block:'center'});const pr=vid.play();if(pr&&pr.catch)pr.catch(()=>{});};
-  $('#startB').onclick=()=>{view='quiz';step=0;render();window.scrollTo({top:0});};
+  $('#startB').onclick=()=>{entered=true;if(!(classNow()&&profile)){view='quiz';step=0;}render();window.scrollTo({top:0});};
   if($('#loginWB')) $('#loginWB').onclick=()=>openAuth('login');
 }
 
@@ -1828,7 +1830,6 @@ function renderTeacher(){
   const pn=periodNow();
   const stu=others.filter(o=>o&&o.name).sort((a,b)=>(a.grade-b.grade)||a.name.localeCompare(b.name));
   $('#app').innerHTML=`<section class="quiz lanyard gate" style="margin-inline:auto;max-width:560px"><div class="qtop"><b>🧑‍🏫 ${esc(t('tHomeT',{n:teacher.name}))}</b><span>${hhmm(seoulClock().min)}</span></div><div class="qbody">
-    <div><div class="label">${t('tUnlockT')}</div><div class="tcode">${esc(tUnlock||'······')}</div><p class="note">${t('tUnlockN')}</p></div>
     <div><div class="label">🙋 ${t('tReqT')}</div>${tReqs.length?`<ul class="treq">${tReqs.map(x=>`<li><span>${esc(x.student_name)} ${x.student_grade?`<span class="note">${esc(gl(x.student_grade))}</span>`:''} <span class="note">${hm(x.created_at)}</span></span><b class="${x.status}">${t(x.status==='ok'?'stOk':x.status==='no'?'stNo':reqExpired(x)?'stOver':'stWait')}</b></li>`).join('')}</ul>`:`<p class="note">${t('tReqNone')}</p>`}</div>
     <div><div class="label">${t('tNowT')}</div><p class="note">${pn?esc(t('tNowClass',{p:periodName(pn.i),t:hhmm(pn.end)})):t('tNowFree')}</p></div>
     <div><div class="label">${t('tStuT',{n:stu.length})}</div>${stu.length?`<ul class="tstu">${stu.map(o=>`<li>${esc(o.name)} <span class="note">${gl(o.grade)}</span></li>`).join('')}</ul>`:`<p class="note">${t('tStuNone')}</p>`}</div>
