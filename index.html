@@ -104,6 +104,13 @@ h2.sec{font-family:var(--display);font-weight:400;font-size:26px;margin:0}
 #reqPop .rp .btnrow{margin:0;display:flex;gap:8px}
 #reqPop .rp .btn{flex:1}
 @keyframes rpIn{from{transform:translateY(-8px);opacity:0}to{transform:none;opacity:1}}
+.tcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.tcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.tcard .tch{display:flex;align-items:center;gap:8px}
+.tcard .tch b{font-size:17px}
+.tcard .introq{margin:0}
+.tsearch{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.tsearch:focus{outline:none;border-color:var(--accent)}
 .treq{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .treq li{display:flex;justify-content:space-between;gap:8px;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:5px 10px}
 .treq li b.ok{color:#2e7d4f}.treq li b.no{color:#b3261e}
@@ -565,6 +572,12 @@ tRevoke:['🔒 내가 오늘 허락한 것 모두 다시 잠그기','🔒 Re-loc
 tRevokeSure:['정말 모두 다시 잠글까요? 한 번 더 누르면 잠가요.','Re-lock everyone? Tap again to confirm.','确定全部撤销吗？再点一次确认。','Точно? Нажмите ещё раз.','¿Seguro? Pulsa otra vez para confirmar.','本当に？もう一度押すと取り消します。'],
 tRevoked:['요청 {n}개를 다시 잠갔어요.','Re-locked {n} request(s).','已撤销 {n} 个请求。','Отменено запросов: {n}.','{n} solicitud(es) bloqueadas de nuevo.','{n}件を取り消しました。'],
 reqRevoked:['선생님이 다시 잠그셨어요.','Your teacher locked it again.','老师重新锁定了。','Учитель снова заблокировал.','Tu profesor volvió a bloquear.','先生がもう一度ロックしました。'],
+tStuB:['📋 학생들이 쓴 것 보러 가기','📋 See what students wrote','📋 查看学生的回答','📋 Ответы учеников','📋 Ver lo que escribieron','📋 生徒の答えを見る'],
+tStuViewT:['학생들이 쓴 이름표','Students\' name tags','学生的名牌','Бейджи учеников','Gafetes de estudiantes','生徒の名札'],
+tSearchPh:['학생 이름으로 검색','Search by student name','按学生姓名搜索','Поиск по имени','Buscar por nombre','名前で検索'],
+tSearchNone:['"{q}" 학생을 찾지 못했어요.','No student named "{q}".','没有找到"{q}"。','Ученик «{q}» не найден.','No hay estudiante "{q}".','「{q}」は見つかりませんでした。'],
+tBack:['← 선생님 화면으로','← Back to teacher view','← 返回教师页面','← Назад','← Volver','← 先生画面へ'],
+tPrivNote:['비공개로 둔 성별과 생년월일은 보이지 않아요.','Private gender and birthday are not shown.','设为私密的性别和生日不会显示。','Скрытые пол и дата рождения не показываются.','El género y cumpleaños privados no se muestran.','非公開の性別と誕生日は表示されません。'],
 tInbox:['🙋 요청함','🙋 Requests','🙋 请求箱','🙋 Запросы','🙋 Solicitudes','🙋 お願いボックス'],
 reqLater:['나중에','Later','稍后','Позже','Luego','あとで'],
 stOver:['수업 끝남','Class ended','已下课','Урок окончен','Clase terminada','授業おわり'],
@@ -1838,18 +1851,43 @@ function periodNow(){
   const k=PERIODS.findIndex(([,a,b])=>min>=toMin(a)&&min<toMin(b)); if(k<0) return null;
   return {i:PERIODS[k][0],end:toMin(PERIODS[k][2])};
 }
+let tView='home', tSearch='';
+function tCard(o){
+  const rows=CATS.map(c=>{const vs=allVals(o,c.k);return vs.length?`<div class="cg"><dt>${c.n[L]}</dt><dd class="minichips">${vs.map(v=>`<span>${esc(lab(c.k,v))}</span>`).join('')}</dd></div>`:'';}).join('');
+  return `<article class="tcard"><div class="tch"><b>${esc(o.name)}</b>${o.grade?`<span class="gpill">${gl(o.grade)}</span>`:''}</div>${o.intro?`<p class="introq">“${esc(o.intro)}”</p>`:''}<dl class="catgroups">${rows}</dl></article>`;
+}
+function renderTeacherStudents(stu){
+  const q=tSearch.trim().toLowerCase();
+  const list=q?stu.filter(o=>String(o.name).toLowerCase().includes(q)):stu;
+  return list.length?list.map(tCard).join(''):`<p class="note">${esc(t('tSearchNone',{q:tSearch.trim()}))}</p>`;
+}
 function renderTeacher(){
   closeModal();
   const pn=periodNow();
   const stu=others.filter(o=>o&&o.name).sort((a,b)=>(a.grade-b.grade)||a.name.localeCompare(b.name));
+  if(tView==='students'){
+    const had=document.activeElement&&document.activeElement.id==='tSearch', pos=had?document.activeElement.selectionStart:0;
+    $('#app').innerHTML=`<section class="quiz lanyard gate" style="margin-inline:auto;max-width:920px"><div class="qtop"><b>📋 ${t('tStuViewT')} · ${stu.length}</b><span>${hhmm(seoulClock().min)}</span></div><div class="qbody">
+      <button class="btn link" id="tBackB" type="button" style="align-self:flex-start">${t('tBack')}</button>
+      <input type="search" class="tsearch" id="tSearch" placeholder="🔍 ${t('tSearchPh')}" value="${esc(tSearch)}" autocomplete="off">
+      <p class="note" style="margin:0">${t('tPrivNote')}</p>
+      <div class="tcards" id="tCards">${renderTeacherStudents(stu)}</div>
+    </div></section>`;
+    $('#tBackB').onclick=()=>{tView='home';render();window.scrollTo({top:0});};
+    const inp=$('#tSearch');
+    inp.oninput=()=>{tSearch=inp.value;$('#tCards').innerHTML=renderTeacherStudents(stu);};
+    if(had){inp.focus();try{inp.setSelectionRange(pos,pos);}catch(_){}}
+    return;
+  }
   $('#app').innerHTML=`<section class="quiz lanyard gate" style="margin-inline:auto;max-width:560px"><div class="qtop"><b>🧑‍🏫 ${esc(t('tHomeT',{n:teacher.name}))}</b><span>${hhmm(seoulClock().min)}</span></div><div class="qbody">
     <div><div class="label">🙋 ${t('tReqT')}</div>${tReqs.length?`<ul class="treq">${tReqs.map(x=>`<li><span>${esc(x.student_name)} ${x.student_grade?`<span class="note">${esc(gl(x.student_grade))}</span>`:''} <span class="note">${hm(x.created_at)}</span></span><b class="${x.status}">${t(x.status==='ok'?'stOk':x.status==='no'?'stNo':reqExpired(x)?'stOver':'stWait')}</b></li>`).join('')}</ul>`:`<p class="note">${t('tReqNone')}</p>`}</div>
     <div><div class="label">${t('tNowT')}</div><p class="note">${pn?esc(t('tNowClass',{p:periodName(pn.i),t:hhmm(pn.end)})):t('tNowFree')}</p></div>
-    <div><div class="label">${t('tStuT',{n:stu.length})}</div>${stu.length?`<ul class="tstu">${stu.map(o=>`<li>${esc(o.name)} <span class="note">${gl(o.grade)}</span></li>`).join('')}</ul>`:`<p class="note">${t('tStuNone')}</p>`}</div>
+    <div><div class="label">${t('tStuT',{n:stu.length})}</div><button class="btn primary" id="tStuB" style="width:100%" ${stu.length?'':'disabled'}>${t('tStuB')}</button>${stu.length?'':`<p class="note">${t('tStuNone')}</p>`}</div>
     ${teacherListHTML()}
     <div class="btnrow"><button class="btn danger" id="tRevokeB" ${tReqs.some(x=>x.status==='ok'||(x.status==='wait'&&!reqExpired(x)))?'':'disabled'}>${revokeArm?t('tRevokeSure'):t('tRevoke')}</button><button class="btn" id="tLogout">${t('logoutB')}</button></div>
   </div></section>`;
   $('#tLogout').onclick=logoutSb;
+  if($('#tStuB')) $('#tStuB').onclick=()=>{tView='students';render();window.scrollTo({top:0});setTimeout(()=>{const i=$('#tSearch');if(i)i.focus();},30);};
   $('#tRevokeB').onclick=async()=>{
     if(!revokeArm){revokeArm=true;render();clearTimeout(renderTeacher.tm);renderTeacher.tm=setTimeout(()=>{revokeArm=false;if(teacher)render();},5000);return;}
     revokeArm=false;
