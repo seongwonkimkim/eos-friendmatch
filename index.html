@@ -489,7 +489,7 @@ lv90:['최고의 짝꿍','Best match','最佳搭档','Идеально','Pareja 
 lv80:['아주 잘 맞음','Great match','非常合得来','Очень подходит','Muy compatible','とても合う'],
 lv70:['잘 맞음','Good match','合得来','Подходит','Compatible','合う'],
 lv0:['조금 맞음','Some in common','有点合','Немного похожи','Algo en común','少し合う'],
-noneT:['아직 70% 넘는 친구가 없어요','No one above 70% yet','还没有匹配度超过70%的朋友','Пока никого выше 70%','Aún nadie supera el 70%','まだ70%を超える友だちはいないよ'],
+noneT:['아직 50% 넘는 친구가 없어요','No one above 50% yet','还没有匹配度超过50%的朋友','Пока никого выше 50%','Aún nadie supera el 50%','まだ50%を超える友だちはいないよ'],
 noneN:['친구들이 더 참여하면 다시 확인해 보세요.','Check back when more students join.','等更多同学参与后再看看。','Загляни позже.','Vuelve cuando se unan más.','参加者が増えたらまた見てね。'],
 saved:['제출 완료!','Submitted!','提交成功！','Готово!','¡Enviado!','提出完了！'],
 saveFail:['저장하지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.',"Couldn't save. Check your connection and try again.",'保存失败，请检查网络后重试。','Не удалось сохранить. Проверь интернет.','No se pudo guardar. Revisa tu conexión.','保存できませんでした。接続を確認してね。'],
@@ -572,6 +572,10 @@ tRevoke:['🔒 내가 오늘 허락한 것 모두 다시 잠그기','🔒 Re-loc
 tRevokeSure:['정말 모두 다시 잠글까요? 한 번 더 누르면 잠가요.','Re-lock everyone? Tap again to confirm.','确定全部撤销吗？再点一次确认。','Точно? Нажмите ещё раз.','¿Seguro? Pulsa otra vez para confirmar.','本当に？もう一度押すと取り消します。'],
 tRevoked:['요청 {n}개를 다시 잠갔어요.','Re-locked {n} request(s).','已撤销 {n} 个请求。','Отменено запросов: {n}.','{n} solicitud(es) bloqueadas de nuevo.','{n}件を取り消しました。'],
 reqRevoked:['선생님이 다시 잠그셨어요.','Your teacher locked it again.','老师重新锁定了。','Учитель снова заблокировал.','Tu profesor volvió a bloquear.','先生がもう一度ロックしました。'],
+allB:['👀 모든 학생 보기 ({n}명)','👀 See all students ({n})','👀 查看所有学生（{n}）','👀 Все ученики ({n})','👀 Ver todos ({n})','👀 全員を見る（{n}人）'],
+allBack:['← 추천 친구로 돌아가기','← Back to my matches','← 返回推荐','← К рекомендациям','← Volver a mis matches','← おすすめに戻る'],
+allT:['모든 학생 {n}명','All students · {n}','所有学生 · {n}','Все ученики · {n}','Todos · {n}','全員 · {n}人'],
+allN:['점수와 상관없이 이름표를 올린 친구들이 모두 보여요.','Everyone who posted a name tag, whatever the score.','显示所有发布名牌的同学，不论分数。','Все, кто выложил бейдж, независимо от процента.','Todos los que publicaron su gafete, sin importar el puntaje.','点数に関係なく名札を出した全員が見られるよ。'],
 tStuB:['📋 학생들이 쓴 것 보러 가기','📋 See what students wrote','📋 查看学生的回答','📋 Ответы учеников','📋 Ver lo que escribieron','📋 生徒の答えを見る'],
 tStuViewT:['학생들이 쓴 이름표','Students\' name tags','学生的名牌','Бейджи учеников','Gafetes de estudiantes','生徒の名札'],
 tSearchPh:['학생 이름으로 검색','Search by student name','按学生姓名搜索','Поиск по имени','Buscar por nombre','名前で検索'],
@@ -866,7 +870,7 @@ let teacher=null;
 let me=blank(), profile=null, view='welcome', showOther=false, editOne=false, infoOpen=false, step=0, others=[], starterIdx={};
 let db=null, uid=null;
 let seenAt=0, demoInbox=[], openReply=null;
-let hiddenSet=new Set(), modalId=null, confirmBox=null;
+let hiddenSet=new Set(), modalId=null, confirmBox=null, allView=false, allQ='';
 let gate=null, lockDoc=null, wrong=0, gateMsg='', gateBusy=false;
 let codeFriends=[], codeMsg='', localProfile=false;
 try{seenAt=+(localStorage.getItem('fm_seen')||0);}catch(_){}
@@ -1535,7 +1539,7 @@ async function submit(){
   view='result'; render(); toast(t('saved')); window.scrollTo({top:0});
 }
 
-/* ===== 추천 계산: 질문마다 겹친 비율의 평균 → 70% 이상만 추천 ===== */
+/* ===== 추천 계산: 질문마다 겹친 비율의 평균 → 50% 이상만 추천 ===== */
 function match(s){
   let sum=0;const shared=[];
   CATS.forEach(c=>{
@@ -1655,7 +1659,11 @@ function renderResult(){
   const myChips=CATS.map(c=>{const vs=allVals(p,c.k);return vs.length?`<div class="cg"><dt>${c.n[L]}</dt><dd class="minichips">${vs.map(v=>`<span>${esc(lab(c.k,v))}</span>`).join('')}</dd></div>`:'';}).join('');
   const vis=visibleOthers();
   const pool=vis;
-  const ranked=pool.map(s=>({s,m:match(s)})).filter(x=>x.m.pct>=70).sort((a,b)=>b.m.pct-a.m.pct);
+  const ranked=pool.map(s=>({s,m:match(s)})).filter(x=>x.m.pct>=50).sort((a,b)=>b.m.pct-a.m.pct);
+  if(allView&&!vis.length) allView=false;
+  const allHTML=()=>{const q=allQ.trim().toLowerCase();const list=vis.filter(o=>!q||String(o.name).toLowerCase().includes(q)).map(s=>({s,m:match(s)})).sort((a,b)=>b.m.pct-a.m.pct);
+    return list.length?`<div class="cards">${list.map(({s,m})=>cardHTML(s,m)).join('')}</div>`:`<p class="note">${esc(t('tSearchNone',{q:allQ.trim()}))}</p>`;};
+  const hadAll=document.activeElement&&document.activeElement.id==='allSearch', allPos=hadAll?document.activeElement.selectionStart:0;
   const recHTML = ranked.length ? `<div class="cards">${ranked.map(({s,m})=>cardHTML(s,m)).join('')}</div>`
     : !pool.length ? `<div class="locked"><h3>${t('noOneT')}</h3><p class="note">${db?t('noOneNdb'):t('noOneN')}</p></div>`
     : `<div class="locked"><h3>${t('noneT')}</h3><p class="note">${t('noneN')}</p></div>`;
@@ -1675,8 +1683,9 @@ function renderResult(){
       <div class="btnrow"><button class="btn" id="editB">${t('edit')}</button>${db?`${lockDoc?`<button class="btn" id="lockB">🔒 ${t('lockB')}</button>`:''}<button class="btn danger" id="removeB">${t('remove')}</button>`:(sb?`<button class="btn primary" id="loginRB">🔑 ${t('loginSee')}</button>`:'')}</div>
     </div></section></div>
     <div class="col">
-      <div>${db?`<div class="label">${t('participants',{n:vis.length+1})}</div>`:''}<h2 class="sec">${esc(t('recTitle',{n:p.name}))}</h2></div>
-      ${recHTML}
+      <div>${db?`<div class="label">${t('participants',{n:vis.length+1})}</div>`:''}<h2 class="sec">${allView?esc(t('allT',{n:vis.length})):esc(t('recTitle',{n:p.name}))}</h2>
+        ${vis.length?`<button class="btn" id="allB" style="margin-top:8px">${allView?t('allBack'):t('allB',{n:vis.length})}</button>`:''}</div>
+      ${allView?`<p class="note" style="margin:0">${t('allN')}</p><input type="search" class="tsearch" id="allSearch" placeholder="🔍 ${t('tSearchPh')}" value="${esc(allQ)}" autocomplete="off"><div id="allCards">${allHTML()}</div>`:recHTML}
       <section class="codesec">
         <div><div class="label">${t('codeFriendsT')}</div><h2 class="sec">${t('addCodeT')}</h2><p class="note">${t('addCodeN')}</p></div>
         <form class="addcode" id="codeForm"><input type="text" id="codeIn" placeholder="${esc(t('addCodePh'))}" autocomplete="off" spellcheck="false"><button class="btn primary" type="submit">${t('addB')}</button></form>
@@ -1684,6 +1693,8 @@ function renderResult(){
         ${codeFriends.length?`<div class="cards">${codeFriends.map(f=>({s:f,m:match(f)})).sort((a,b)=>b.m.pct-a.m.pct).map(({s,m})=>cardHTML(s,m,{code:true})).join('')}</div>`:`<p class="note">${t('codeEmpty')}</p>`}
       </section>
     </div></div>`;
+  if($('#allB')) $('#allB').onclick=()=>{allView=!allView;allQ='';renderResult();if(allView)setTimeout(()=>{const i=$('#allSearch');if(i)i.focus();},30);};
+  if($('#allSearch')){const i=$('#allSearch');i.oninput=()=>{allQ=i.value;$('#allCards').innerHTML=allHTML();};if(hadAll){i.focus();try{i.setSelectionRange(allPos,allPos);}catch(_){}}}
   $('#editB').onclick=()=>{view='quiz';step=0;me=JSON.parse(JSON.stringify(profile));renderQuiz();window.scrollTo({top:0});};
   $('#lockB')&&($('#lockB').onclick=lockNow);
   $('#loginRB')&&($('#loginRB').onclick=()=>openAuth('signup'));
