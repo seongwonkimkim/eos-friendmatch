@@ -104,6 +104,15 @@ h2.sec{font-family:var(--display);font-weight:400;font-size:26px;margin:0}
 #reqPop .rp .btnrow{margin:0;display:flex;gap:8px}
 #reqPop .rp .btn{flex:1}
 @keyframes rpIn{from{transform:translateY(-8px);opacity:0}to{transform:none;opacity:1}}
+.dq{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:clamp(26px,4vw,34px);line-height:1.2;margin:4px 0}
+.dform textarea,#fbText{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);resize:vertical}
+.dform textarea:focus,#fbText:focus{outline:none;border-color:var(--accent)}
+.dlist{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.dans{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.dans p{margin:0;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.dans.top{border:2px solid #e0b43a;background:color-mix(in srgb,#f2c94c 14%,var(--paper))}
+.dans .drow{display:flex;align-items:center;gap:8px}.dans .dsp{flex:1}
+.fbk{display:flex;flex-wrap:wrap;gap:6px}
 .tcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
 .tcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
 .tcard .tch{display:flex;align-items:center;gap:8px}
@@ -572,6 +581,50 @@ tRevoke:['🔒 내가 오늘 허락한 것 모두 다시 잠그기','🔒 Re-loc
 tRevokeSure:['정말 모두 다시 잠글까요? 한 번 더 누르면 잠가요.','Re-lock everyone? Tap again to confirm.','确定全部撤销吗？再点一次确认。','Точно? Нажмите ещё раз.','¿Seguro? Pulsa otra vez para confirmar.','本当に？もう一度押すと取り消します。'],
 tRevoked:['요청 {n}개를 다시 잠갔어요.','Re-locked {n} request(s).','已撤销 {n} 个请求。','Отменено запросов: {n}.','{n} solicitud(es) bloqueadas de nuevo.','{n}件を取り消しました。'],
 reqRevoked:['선생님이 다시 잠그셨어요.','Your teacher locked it again.','老师重新锁定了。','Учитель снова заблокировал.','Tu profesor volvió a bloquear.','先生がもう一度ロックしました。'],
+fbB:['의견 · 신고 보내기','Send feedback / report','意见 · 举报','Отзыв / жалоба','Opinión / reporte','意見・報告を送る'],
+fbT:['📮 의견 · 신고 보내기','📮 Feedback & reports','📮 意见与举报','📮 Отзыв и жалобы','📮 Opiniones y reportes','📮 意見・報告'],
+fbN:['보낸 내용은 만든 사람(엘빈)이 읽어요. 이상한 이름표 신고는 선생님께도 전해져요.','Elvin (the maker) reads these. Name tag reports also go to teachers.','制作者 Elvin 会阅读。名牌举报也会发给老师。','Это читает автор (Elvin). Жалобы на бейджи видят учителя.','Lo lee Elvin (el creador). Los reportes de gafetes van a los profesores.','作った人（Elvin）が読みます。名札の報告は先生にも届きます。'],
+fbKbug:['🐛 버그 신고','🐛 Bug','🐛 Bug','🐛 Ошибка','🐛 Error','🐛 バグ'],
+fbKdislike:['😕 마음에 안 드는 점','😕 Something I dislike','😕 不喜欢的地方','😕 Не нравится','😕 No me gusta','😕 気に入らない点'],
+fbKidea:['💡 바라는 기능','💡 Feature idea','💡 想要的功能','💡 Идея','💡 Idea','💡 ほしい機能'],
+fbKreport:['🚩 이상한 이름표 신고','🚩 Report a name tag','🚩 举报名牌','🚩 Пожаловаться на бейдж','🚩 Reportar gafete','🚩 名札を報告'],
+fbWho:['어떤 친구 이름표인가요?','Which name tag?','哪个名牌？','Какой бейдж?','¿Qué gafete?','どの名札？'],
+fbTextL:['내용 (500자까지)','Details (up to 500)','内容（最多500字）','Описание (до 500)','Detalles (hasta 500)','内容（500字まで）'],
+fbPh:['어떤 화면에서, 뭘 눌렀을 때 그랬는지 알려 주면 고치기 쉬워요.','Tell us which screen and what you tapped.','告诉我们在哪个页面、点了什么。','Опиши экран и что нажал.','Dinos qué pantalla y qué tocaste.','どの画面で何を押したか教えてね。'],
+fbSend:['보내기','Send','发送','Отправить','Enviar','送る'],
+fbDone:['보냈어요! 고마워요 🙏','Sent! Thank you 🙏','已发送！谢谢 🙏','Отправлено! Спасибо 🙏','¡Enviado! Gracias 🙏','送ったよ！ありがとう 🙏'],
+fbNeed:['내용을 써 주세요.','Please write something.','请填写内容。','Напиши что-нибудь.','Escribe algo.','内容を書いてね。'],
+fbNeedWho:['신고할 이름표를 골라 주세요.','Pick a name tag.','请选择名牌。','Выбери бейдж.','Elige un gafete.','名札を選んでね。'],
+fbLogin:['로그인하면 보낼 수 있어요.','Log in to send.','登录后可以发送。','Войди, чтобы отправить.','Entra para enviar.','ログインすると送れます。'],
+fbMany:['오늘은 너무 많이 보냈어요. 내일 다시 보내 주세요.','Too many today. Try tomorrow.','今天发得太多了，明天再试。','Слишком много сегодня.','Demasiados hoy.','今日は送りすぎだよ。'],
+dB:['💬 오늘의 질문 보러 가기','💬 Today\'s question','💬 今日问题','💬 Вопрос дня','💬 Pregunta del día','💬 今日の質問'],
+dT:['💬 오늘의 질문','💬 Today\'s question','💬 今日问题','💬 Вопрос дня','💬 Pregunta del día','💬 今日の質問'],
+dBack:['← 돌아가기','← Back','← 返回','← Назад','← Volver','← 戻る'],
+dMyL:['내 답 (100자까지 · 이름 없이 보여요)','My answer (100 chars · shown anonymously)','我的回答（100字 · 匿名显示）','Мой ответ (100 симв. · анонимно)','Mi respuesta (100 · anónima)','わたしの答え（100字・名前なしで表示）'],
+dPost:['답 올리기','Post','发布','Отправить','Publicar','投稿'],
+dEdit:['답 고치기','Update','修改','Изменить','Actualizar','直す'],
+dDel:['내 답 지우기','Delete my answer','删除我的回答','Удалить мой ответ','Borrar mi respuesta','消す'],
+dPosted:['올렸어요! 친구들 답에 ❤️를 눌러 보세요.','Posted! Tap ❤️ on answers you like.','已发布！给喜欢的回答点 ❤️。','Готово! Ставь ❤️ ответам.','¡Publicado! Da ❤️ a las respuestas.','投稿したよ！好きな答えに❤️を押してね。'],
+dTop:['🏆 오늘의 1위','🏆 Today\'s #1','🏆 今日第一','🏆 Лучший ответ','🏆 Nº1 de hoy','🏆 今日の1位'],
+dAll:['모든 답 {n}개','All answers · {n}','全部回答 · {n}','Все ответы · {n}','Todas · {n}','すべての答え · {n}'],
+dNone:['아직 답이 없어요. 첫 번째로 답해 보세요!','No answers yet. Be the first!','还没有回答，来做第一个吧！','Ответов пока нет. Будь первым!','Aún no hay respuestas. ¡Sé el primero!','まだ答えがないよ。一番乗りしよう！'],
+dMine:['내 답','Mine','我的','Мой','Mía','わたし'],
+dLogin:['로그인하면 답을 쓰고 친구들 답도 볼 수 있어요.','Log in to answer and see everyone\'s answers.','登录后可回答并查看大家的回答。','Войди, чтобы отвечать и видеть ответы.','Entra para responder y ver respuestas.','ログインすると答えたりみんなの答えを見られます。'],
+dOwn:['내 답에는 하트를 누를 수 없어요.','You can\'t heart your own answer.','不能给自己的回答点赞。','Нельзя лайкнуть свой ответ.','No puedes dar ❤️ a tu respuesta.','自分の答えには押せません。'],
+dClass:['수업 시간에는 쓸 수 없어요.','Not during class.','上课时间不能使用。','Не во время урока.','No durante la clase.','授業中は使えません。'],
+dErr:['잘 안 됐어요: {e}','Something went wrong: {e}','出错了：{e}','Ошибка: {e}','Algo falló: {e}','うまくいかなかった：{e}'],
+dRefresh:['새로고침','Refresh','刷新','Обновить','Actualizar','更新'],
+dDelQ:['이 답을 지울까요?','Delete this answer?','删除这个回答吗？','Удалить этот ответ?','¿Borrar esta respuesta?','この答えを消しますか？'],
+dDelN:['"{q}"\n지우면 되돌릴 수 없고, 받은 하트도 같이 사라져요.','"{q}"\nThis can\'t be undone and its hearts will be removed.','"{q}"\n删除后无法恢复，点赞也会消失。','"{q}"\nОтменить нельзя, лайки тоже пропадут.','"{q}"\nNo se puede deshacer y se borran sus ❤️.','「{q}」\n元に戻せず、ハートも消えます。'],
+dDelY:['지우기','Delete','删除','Удалить','Borrar','消す'],
+tLockOffN:['지금은 수업 시간 잠금이 꺼져 있어서 학생들도 쓸 수 있어요.','The class-time lock is off, so students can use it now.','上课锁定已关闭，学生现在可以使用。','Блокировка на уроках выключена.','El bloqueo en clase está desactivado.','授業中ロックはオフなので生徒も使えます。'],
+tRepT:['🚩 이름표 신고 {n}개','🚩 Name tag reports · {n}','🚩 名牌举报 · {n}','🚩 Жалобы · {n}','🚩 Reportes · {n}','🚩 名札の報告 · {n}'],
+tRepNone:['받은 신고가 없어요.','No reports.','没有举报。','Жалоб нет.','Sin reportes.','報告はありません。'],
+tHide:['🙈 이름표 숨기기','🙈 Hide name tag','🙈 隐藏名牌','🙈 Скрыть бейдж','🙈 Ocultar gafete','🙈 名札を隠す'],
+tUnhide:['👀 다시 보이기','👀 Show again','👀 重新显示','👀 Показать','👀 Mostrar','👀 また表示'],
+tRepDone:['✓ 확인함','✓ Done','✓ 已处理','✓ Готово','✓ Listo','✓ 確認済み'],
+tHiddenBadge:['숨김','Hidden','已隐藏','Скрыт','Oculto','非表示'],
+tGone:['(지워진 이름표)','(deleted name tag)','（已删除）','(удалён)','(eliminado)','（削除済み）'],
 allB:['👀 모든 학생 보기 ({n}명)','👀 See all students ({n})','👀 查看所有学生（{n}）','👀 Все ученики ({n})','👀 Ver todos ({n})','👀 全員を見る（{n}人）'],
 allBack:['← 추천 친구로 돌아가기','← Back to my matches','← 返回推荐','← К рекомендациям','← Volver a mis matches','← おすすめに戻る'],
 allT:['모든 학생 {n}명','All students · {n}','所有学生 · {n}','Все ученики · {n}','Todos · {n}','全員 · {n}人'],
@@ -1020,7 +1073,7 @@ function renderSettings(){
   <div class="sbody">
     <div><h4>${t('myInfo')}</h4>${profile&&!gate?`<button class="btn" id="infoB" style="width:100%">👤 ${t('myInfoOpen')}</button>`:`<p class="note">${t('myInfoNone')}</p>`}</div>
     ${sb?`<div><h4>${t('acctT')}</h4>${db?`<p class="note">${esc(t('loggedAs',{e:showId(sbEmail)}))}</p><button class="btn" id="logoutB" style="width:100%">${t('logoutB')}</button>`:`<button class="btn primary" id="loginSB" style="width:100%">🔑 ${t('loginB')}</button>`}</div>`:''}
-    <div><h4>${t('helpT')}</h4><button class="btn" id="vidB" style="width:100%">▶ ${t('wVideoB')}</button></div>
+    <div><h4>${t('helpT')}</h4><button class="btn" id="vidB" style="width:100%">▶ ${t('wVideoB')}</button>${sb?`<button class="btn" id="fbB" style="width:100%;margin-top:8px">📮 ${t('fbB')}</button>`:''}</div>
     <div><h4>${t('langT')}</h4><div class="opts">${LANG_NAMES.map((n,i)=>`<button data-lang="${i}" class="${i===L?'on':''}">${n}</button>`).join('')}</div></div>
     <div><h4>${t('bgT')}</h4><div class="swatches">${Object.entries(BGS).map(([k,[c,n]])=>`<button class="swatch ${k===bgSet?'on':''}" data-bg="${k}" aria-pressed="${k===bgSet}"><i style="background-color:${c}"></i>${n[L]}</button>`).join('')}</div></div>
     <div><h4>${t('fontT')}</h4><div class="fonts">${Object.entries(FONTS).map(([k,[f,n]])=>`<button class="fontopt ${k===fontSet?'on':''}" data-font="${k}" aria-pressed="${k===fontSet}"><b style="font-family:${f}">${['안녕! 반가워','Hello!','你好！','Привет!','¡Hola!','こんにちは'][L]}</b><small>${n[L]}</small></button>`).join('')}</div></div>
@@ -1028,6 +1081,7 @@ function renderSettings(){
   </div>`;
   $('#setClose').onclick=()=>{$('#settings').hidden=true;};
   $('#vidB').onclick=()=>{$('#settings').hidden=true;openVideo();};
+  if($('#fbB')) $('#fbB').onclick=()=>openFeedback('bug');
   if($('#logoutB')) $('#logoutB').onclick=logoutSb;
   if($('#loginSB')) $('#loginSB').onclick=()=>openAuth('login');
   if($('#infoB')) $('#infoB').onclick=()=>{$('#settings').hidden=true;openInfo();};
@@ -1048,6 +1102,7 @@ function render(){
   if(authOpen&&!db) return renderAuth();
   if(cl&&!entered&&!teacher) return renderWelcome();
   if(cl) return renderClassLock(cl);
+  if(view==='daily') return renderDaily();
   if(teacher) return renderTeacher();
   if(gate) return renderGate();
   if(view==='welcome') return renderWelcome();
@@ -1388,7 +1443,7 @@ function renderWelcome(){
         <p class="label">EOS · ${t('wEyebrow')}</p>
         <h2 class="wtitle">${t('wLead')}</h2>
         <p class="wsub">${t('wSub')}</p>
-        <div class="wcta"><button class="btn primary big" id="startB">${t('wStart')} →</button><button class="btn" id="howB">▶ ${t('wVideoB')}</button>${sb&&!db?`<button class="btn" id="loginWB">🔑 ${t('loginB')}</button>`:''}<span class="note">${t('wMeta',{n:QN})}</span></div>
+        <div class="wcta"><button class="btn primary big" id="startB">${t('wStart')} →</button><button class="btn" id="howB">▶ ${t('wVideoB')}</button>${sb?`<button class="btn" id="dailyWB">${t('dB')}</button>`:''}${sb&&!db?`<button class="btn" id="loginWB">🔑 ${t('loginB')}</button>`:''}<span class="note">${t('wMeta',{n:QN})}</span></div>
       </div>
       <div class="wtag" aria-hidden="true">
         <div class="mytag lanyard"><div class="band"><span>${t('myTag')}</span><small>EOS</small></div><div class="inner">
@@ -1414,6 +1469,7 @@ function renderWelcome(){
   vid.addEventListener('error',hideVid);
   $('#howB').onclick=()=>{$('#wvideo').scrollIntoView({behavior:'smooth',block:'center'});const pr=vid.play();if(pr&&pr.catch)pr.catch(()=>{});};
   $('#startB').onclick=()=>{entered=true;if(!(classNow()&&profile)){view='quiz';step=0;}render();window.scrollTo({top:0});};
+  if($('#dailyWB')) $('#dailyWB').onclick=()=>{entered=true;openDaily();};
   if($('#loginWB')) $('#loginWB').onclick=()=>openAuth('login');
 }
 
@@ -1595,7 +1651,7 @@ function cardHTML(s,m,opt={}){
 
 /* ===== 이름표 보기 창 / 확인 창 ===== */
 function openModal(id){ if(!profile||view!=='result')return; confirmBox=null; modalId=id; renderModal(); }
-function closeModal(){ modalId=null; confirmBox=null; infoOpen=false; videoOpen=false; const m=$('#modal'); if(m){m.hidden=true;m.innerHTML='';} }
+function closeModal(){ modalId=null; confirmBox=null; infoOpen=false; videoOpen=false; if(typeof fbOpen!=='undefined') fbOpen=false; const m=$('#modal'); if(m){m.hidden=true;m.innerHTML='';} }
 function askConfirm(opts){ modalId=null; confirmBox=opts; renderModal(); }
 function openVideo(){ modalId=null; confirmBox=null; infoOpen=false; videoOpen=true; renderModal(); }
 function openInfo(){ if(!profile)return; if(view!=='result'){view='result';editOne=false;me=JSON.parse(JSON.stringify(profile));render();} modalId=null; confirmBox=null; infoOpen=true; renderModal(); }
@@ -1606,6 +1662,7 @@ function stepValue(p,st){
 }
 function renderModal(){
   const box=$('#modal');
+  if(fbOpen) return renderFeedbackBox(box);
   if(videoOpen){
     box.innerHTML=`<div class="mbox vbox" role="dialog" aria-modal="true" aria-label="${t('wVideoB')}"><div class="confirm">
       <div class="mtools"><h3>▶ ${t('wVideoK')}</h3><button class="btn" id="vClose">${t('close')}</button></div>
@@ -1684,7 +1741,7 @@ function renderResult(){
     </div></section></div>
     <div class="col">
       <div>${db?`<div class="label">${t('participants',{n:vis.length+1})}</div>`:''}<h2 class="sec">${allView?esc(t('allT',{n:vis.length})):esc(t('recTitle',{n:p.name}))}</h2>
-        ${vis.length?`<button class="btn" id="allB" style="margin-top:8px">${allView?t('allBack'):t('allB',{n:vis.length})}</button>`:''}</div>
+        ${sb?`<button class="btn primary" id="dailyB" style="margin:8px 8px 0 0">${t('dB')}</button>`:''}${vis.length?`<button class="btn" id="allB" style="margin-top:8px">${allView?t('allBack'):t('allB',{n:vis.length})}</button>`:''}</div>
       ${allView?`<p class="note" style="margin:0">${t('allN')}</p><input type="search" class="tsearch" id="allSearch" placeholder="🔍 ${t('tSearchPh')}" value="${esc(allQ)}" autocomplete="off"><div id="allCards">${allHTML()}</div>`:recHTML}
       <section class="codesec">
         <div><div class="label">${t('codeFriendsT')}</div><h2 class="sec">${t('addCodeT')}</h2><p class="note">${t('addCodeN')}</p></div>
@@ -1693,6 +1750,7 @@ function renderResult(){
         ${codeFriends.length?`<div class="cards">${codeFriends.map(f=>({s:f,m:match(f)})).sort((a,b)=>b.m.pct-a.m.pct).map(({s,m})=>cardHTML(s,m,{code:true})).join('')}</div>`:`<p class="note">${t('codeEmpty')}</p>`}
       </section>
     </div></div>`;
+  if($('#dailyB')) $('#dailyB').onclick=openDaily;
   if($('#allB')) $('#allB').onclick=()=>{allView=!allView;allQ='';renderResult();if(allView)setTimeout(()=>{const i=$('#allSearch');if(i)i.focus();},30);};
   if($('#allSearch')){const i=$('#allSearch');i.oninput=()=>{allQ=i.value;$('#allCards').innerHTML=allHTML();};if(hadAll){i.focus();try{i.setSelectionRange(allPos,allPos);}catch(_){}}}
   $('#editB').onclick=()=>{view='quiz';step=0;me=JSON.parse(JSON.stringify(profile));renderQuiz();window.scrollTo({top:0});};
@@ -1904,9 +1962,135 @@ function periodNow(){
   return {i:PERIODS[k][0],end:toMin(PERIODS[k][2])};
 }
 let tView='home', tSearch='';
+const DAILY_Q=[
+['민트초코, 찬성? 반대? 이유는?','Mint chocolate: yes or no? Why?'],
+['타임머신이 있으면 언제로 가고 싶어?','If you had a time machine, when would you go?'],
+['하루 동안 아무 동물이 될 수 있다면?','If you could be any animal for a day, which one?'],
+['지금 가장 듣고 싶은 노래 한 곡은?','One song you want to hear right now?'],
+['초능력 하나를 가질 수 있다면?','If you could have one superpower, what would it be?'],
+['급식에 매일 나왔으면 하는 메뉴는?','Which school lunch should be served every day?'],
+['요즘 빠져 있는 것 하나만 말해 줘!','Tell us one thing you\'re into lately!'],
+['무인도에 딱 하나만 가져갈 수 있다면?','You can bring one thing to a desert island. What is it?'],
+['제일 좋아하는 계절과 그 이유는?','Your favorite season and why?'],
+['10년 뒤의 나에게 한마디!','One message to yourself in 10 years!'],
+['게임 속 세상에 들어갈 수 있다면 어떤 게임?','If you could live inside a game, which one?'],
+['친구에게 추천하고 싶은 영화나 애니는?','A movie or anime you\'d recommend to a friend?'],
+['주말에 꼭 하고 싶은 것 하나는?','One thing you really want to do this weekend?'],
+['짜장면 vs 짬뽕, 당신의 선택은?','Jjajangmyeon or jjamppong? Pick one!'],
+['우리 학교에 생겼으면 하는 것 하나는?','One thing you wish our school had?'],
+['오늘 기분을 이모지 3개로 표현하면?','Describe today with 3 emojis!'],
+['가장 가 보고 싶은 나라는?','Which country do you most want to visit?'],
+['내가 만든 동아리가 있다면 이름은?','If you started a club, what would it be called?'],
+['아침형 인간 vs 저녁형 인간?','Morning person or night owl?'],
+['요즘 가장 웃겼던 일은?','The funniest thing that happened lately?'],
+['하루 동안 선생님이 된다면 뭘 할래?','If you were a teacher for a day, what would you do?'],
+['가장 좋아하는 간식은?','Your favorite snack?'],
+['로봇이 숙제 말고 대신 해 줬으면 하는 일은?','Besides homework, what should a robot do for you?'],
+['요즘 배우고 싶은 것 하나는?','One thing you want to learn these days?'],
+['내 방에서 제일 소중한 물건은?','The most precious thing in your room?'],
+['비 오는 날 하기 좋은 것은?','Best thing to do on a rainy day?'],
+['나를 한 단어로 표현하면?','Describe yourself in one word!'],
+['가장 좋아하는 캐릭터와 그 이유는?','Your favorite character and why?'],
+['이번 달 나의 작은 목표는?','Your small goal for this month?'],
+['다시 태어나면 해 보고 싶은 일은?','If you were born again, what would you try?'],
+['친구가 힘들 때 해 주고 싶은 말은?','What would you say to a friend having a hard day?'],
+];
+function dailyQ(){const d=seoulDate();const n=Math.floor(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10))/864e5);return DAILY_Q[n%DAILY_Q.length][L===0?0:1];}
+let dailyAns=null, dailyDraft=null, dailyBusy=false, dailyMsg='', dailyTimer=null;
+async function loadDaily(){
+  if(!sb||!db){dailyAns=null;return;}
+  try{const r=await sb.rpc('today_answers');if(r.error)throw r.error;dailyAns=r.data||[];}catch(e){dailyMsg=t('dErr',{e:String((e&&e.message)||e).slice(0,60)});}
+  if(view==='daily'&&$('#modal').hidden) renderDaily();
+}
+function dailyErr(e){const m=String((e&&e.message)||e);return /own answer/.test(m)?t('dOwn'):/class time/.test(m)?t('dClass'):t('dErr',{e:m.slice(0,60)});}
+function openDaily(){view='daily';dailyDraft=null;dailyMsg='';dailyAns=null;render();window.scrollTo({top:0});loadDaily();clearInterval(dailyTimer);dailyTimer=setInterval(()=>{if(view==='daily')loadDaily();else clearInterval(dailyTimer);},20000);}
+function renderDaily(){
+  const list=dailyAns||[], mine=list.find(x=>x.mine);
+  if(dailyDraft===null) dailyDraft=mine?mine.text:'';
+  const top=list.filter(x=>x.hearts>0).sort((a,b)=>b.hearts-a.hearts||new Date(a.created_at)-new Date(b.created_at))[0];
+  const rest=list.filter(x=>!top||x.id!==top.id);
+  const had=document.activeElement&&document.activeElement.id==='dIn', pos=had?document.activeElement.selectionStart:0;
+  const item=(x,isTop)=>`<li class="dans ${isTop?'top':''}"><p>${esc(x.text)}</p><div class="drow">${x.mine?`<span class="gpill">${t('dMine')}</span>`:''}<span class="note">${hm(x.created_at)}</span>
+    <span class="dsp"></span>${teacher?`<button class="mini" data-ddel="${esc(x.id)}">🗑</button>`:''}<button class="heartbtn ${x.liked?'on':''}" data-dheart="${esc(x.id)}" ${x.mine?'disabled':''} aria-pressed="${x.liked}">${HEART_SVG}<span>${x.hearts}</span></button></div></li>`;
+  $('#app').innerHTML=`<section class="quiz lanyard gate" style="margin-inline:auto;max-width:760px"><div class="qtop"><b>${t('dT')}</b><span>${seoulDate().slice(5).replace('-','/')}</span></div><div class="qbody">
+    <button class="btn link" id="dBackB" type="button" style="align-self:flex-start">${t('dBack')}</button>
+    <h2 class="dq">${esc(dailyQ())}</h2>
+    ${!db?`<p class="note">${t('dLogin')}</p>${sb?`<button class="btn primary" id="dLoginB">🔑 ${t('loginB')}</button>`:''}`:teacher?'':`<form id="dForm" class="dform"><label class="f">${t('dMyL')}<textarea id="dIn" maxlength="100" rows="2">${esc(dailyDraft)}</textarea></label>
+      <div class="btnrow"><button class="btn primary" type="submit" ${dailyBusy?'disabled':''}>${mine?t('dEdit'):t('dPost')}</button>${mine?`<button class="btn" type="button" id="dDelB">${t('dDel')}</button>`:''}</div></form>`}
+    <p class="err" role="alert">${esc(dailyMsg)}</p>
+    ${db?(dailyAns===null?`<p class="note">${t('authWait')}</p>`:list.length?`${top?`<div><div class="label">${t('dTop')}</div><ul class="dlist">${item(top,true)}</ul></div>`:''}
+      <div><div class="label">${t('dAll',{n:list.length})} <button class="mini" id="dRef">↻ ${t('dRefresh')}</button></div><ul class="dlist">${rest.map(x=>item(x,false)).join('')}</ul></div>`:`<p class="note">${t('dNone')}</p>`):''}
+  </div></section>`;
+  $('#dBackB').onclick=()=>{view=teacher?'teacher':(profile?'result':'welcome');render();window.scrollTo({top:0});};
+  if($('#dLoginB')) $('#dLoginB').onclick=()=>openAuth('login');
+  if($('#dRef')) $('#dRef').onclick=()=>loadDaily();
+  const inp=$('#dIn'); if(inp){inp.oninput=()=>{dailyDraft=inp.value;}; if(had){inp.focus();try{inp.setSelectionRange(pos,pos);}catch(_){}}}
+  if($('#dForm')) $('#dForm').onsubmit=async e=>{e.preventDefault();const v=(dailyDraft||'').trim();if(!v){dailyMsg=t('fbNeed');return renderDaily();}
+    dailyBusy=true;dailyMsg='';renderDaily();
+    try{const r=await sb.rpc('submit_answer',{t:v});if(r.error)throw r.error;toast(t('dPosted'));}catch(err){dailyMsg=dailyErr(err);}
+    dailyBusy=false;loadDaily();};
+  if($('#dDelB')) $('#dDelB').onclick=async()=>{try{const r=await sb.rpc('delete_answer',{aid:mine.id});if(r.error)throw r.error;dailyDraft='';}catch(err){dailyMsg=dailyErr(err);}loadDaily();};
+  $('#app').querySelectorAll('[data-dheart]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{const r=await sb.rpc('toggle_answer_heart',{aid:b.dataset.dheart});if(r.error)throw r.error;}catch(err){toast(dailyErr(err));}loadDaily();});
+  $('#app').querySelectorAll('[data-ddel]').forEach(b=>b.onclick=()=>{
+    const x=list.find(v=>v.id===b.dataset.ddel); if(!x) return;
+    askConfirm({title:t('dDelQ'),note:esc(t('dDelN',{q:x.text})).replace(/\n/g,'<br>'),yes:t('dDelY'),onYes:async()=>{
+      try{const r=await sb.rpc('delete_answer',{aid:x.id});if(r.error)throw r.error;}catch(err){toast(dailyErr(err));}loadDaily();}});
+  });
+}
+
+/* ----- 의견 · 신고 ----- */
+let fbOpen=false, fbKind='bug', fbTarget='', fbText='', fbBusy=false, fbMsg='';
+function openFeedback(kind,target){closeModal();$('#settings').hidden=true;fbOpen=true;fbKind=kind||'bug';fbTarget=target||'';fbMsg='';renderModal();}
+function renderFeedbackBox(box){
+  const kinds=['bug','dislike','idea','report'];
+  const studs=others.filter(o=>o&&o.name).slice().sort((a,b)=>a.name.localeCompare(b.name));
+  box.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" aria-label="${t('fbT')}"><div class="confirm">
+    <div class="mtools"><h3>${t('fbT')}</h3><button class="btn" id="fbClose">${t('close')}</button></div>
+    <p class="note">${t('fbN')}</p>
+    ${!db?`<p class="note">${t('fbLogin')}</p>${sb?`<button class="btn primary" id="fbLoginB">🔑 ${t('loginB')}</button>`:''}`:`
+    <div class="chips fbk">${kinds.map(k=>`<button type="button" class="chip ${fbKind===k?'on':''}" data-fbk="${k}" aria-pressed="${fbKind===k}">${t('fbK'+k)}</button>`).join('')}</div>
+    ${fbKind==='report'?`<label class="f">${t('fbWho')}<select id="fbWho"><option value="">—</option>${studs.map(o=>`<option value="${esc(o.id)}" ${fbTarget===o.id?'selected':''}>${esc(o.name)}${o.grade?' · '+esc(gl(o.grade)):''}</option>`).join('')}</select></label>`:''}
+    <label class="f">${t('fbTextL')}<textarea id="fbText" maxlength="500" rows="4" placeholder="${esc(t('fbPh'))}">${esc(fbText)}</textarea></label>
+    <p class="err" role="alert">${esc(fbMsg)}</p>
+    <div class="btnrow"><button class="btn primary" id="fbSend" ${fbBusy?'disabled':''}>${fbBusy?t('authWait'):t('fbSend')}</button></div>`}
+  </div></div>`;
+  box.hidden=false;
+  $('#fbClose').onclick=()=>{fbOpen=false;closeModal();};
+  if($('#fbLoginB')) $('#fbLoginB').onclick=()=>{fbOpen=false;closeModal();openAuth('login');};
+  box.querySelectorAll('[data-fbk]').forEach(b=>b.onclick=()=>{fbText=$('#fbText').value;fbKind=b.dataset.fbk;fbMsg='';renderModal();});
+  if($('#fbWho')) $('#fbWho').onchange=e=>{fbTarget=e.target.value;};
+  if($('#fbText')) $('#fbText').oninput=e=>{fbText=e.target.value;};
+  if($('#fbSend')) $('#fbSend').onclick=async()=>{
+    const v=fbText.trim();
+    if(fbKind==='report'&&!fbTarget){fbMsg=t('fbNeedWho');return renderModal();}
+    if(!v){fbMsg=t('fbNeed');return renderModal();}
+    fbBusy=true;fbMsg='';renderModal();
+    try{const r=await sb.from('feedback').insert({kind:fbKind,text:v.slice(0,500),target_id:fbKind==='report'?fbTarget:null});if(r.error)throw r.error;
+      fbBusy=false;fbText='';fbTarget='';fbOpen=false;closeModal();toast(t('fbDone'));}
+    catch(e){fbBusy=false;const m=String((e&&e.message)||e);fbMsg=/too many/.test(m)?t('fbMany'):t('dErr',{e:m.slice(0,60)});renderModal();}
+  };
+}
+
+/* ----- 선생님: 신고 목록 + 이름표 숨기기 ----- */
+let tReports=[], tHidden=new Set();
+async function loadReports(){
+  if(!sb||!teacher) return;
+  try{
+    const [a,b]=await Promise.all([sb.from('feedback').select('id,target_id,text,status,created_at').eq('kind','report').order('created_at',{ascending:false}).limit(50),sb.from('hidden_profiles').select('profile_id')]);
+    if(!a.error) tReports=a.data||[];
+    if(!b.error) tHidden=new Set((b.data||[]).map(x=>x.profile_id));
+    if(view==='teacher'&&$('#modal').hidden) render();
+  }catch(_){}
+}
+async function setHidden(id,hide){
+  try{const r=hide?await sb.from('hidden_profiles').insert({profile_id:id}):await sb.from('hidden_profiles').delete().eq('profile_id',id);if(r.error)throw r.error;}
+  catch(e){toast(t('dErr',{e:String((e&&e.message)||e).slice(0,60)}));}
+  loadReports();
+}
 function tCard(o){
   const rows=CATS.map(c=>{const vs=allVals(o,c.k);return vs.length?`<div class="cg"><dt>${c.n[L]}</dt><dd class="minichips">${vs.map(v=>`<span>${esc(lab(c.k,v))}</span>`).join('')}</dd></div>`:'';}).join('');
-  return `<article class="tcard"><div class="tch"><b>${esc(o.name)}</b>${o.grade?`<span class="gpill">${gl(o.grade)}</span>`:''}</div>${o.intro?`<p class="introq">“${esc(o.intro)}”</p>`:''}<dl class="catgroups">${rows}</dl></article>`;
+  const hid=tHidden.has(o.id);
+  return `<article class="tcard" ${hid?'style="opacity:.65"':''}><div class="tch"><b>${esc(o.name)}</b>${o.grade?`<span class="gpill">${gl(o.grade)}</span>`:''}${hid?`<span class="gpill">🙈 ${t('tHiddenBadge')}</span>`:''}<button class="mini" style="margin-left:auto" data-thide="${esc(o.id)}" data-h="${hid?0:1}">${hid?t('tUnhide'):t('tHide')}</button></div>${o.intro?`<p class="introq">“${esc(o.intro)}”</p>`:''}<dl class="catgroups">${rows}</dl></article>`;
 }
 function renderTeacherStudents(stu){
   const q=tSearch.trim().toLowerCase();
@@ -1926,6 +2110,7 @@ function renderTeacher(){
       <div class="tcards" id="tCards">${renderTeacherStudents(stu)}</div>
     </div></section>`;
     $('#tBackB').onclick=()=>{tView='home';render();window.scrollTo({top:0});};
+    $('#tCards').onclick=e=>{const b=e.target.closest('[data-thide]');if(b){b.disabled=true;setHidden(b.dataset.thide,b.dataset.h==='1');}};
     const inp=$('#tSearch');
     inp.oninput=()=>{tSearch=inp.value;$('#tCards').innerHTML=renderTeacherStudents(stu);};
     if(had){inp.focus();try{inp.setSelectionRange(pos,pos);}catch(_){}}
@@ -1933,12 +2118,19 @@ function renderTeacher(){
   }
   $('#app').innerHTML=`<section class="quiz lanyard gate" style="margin-inline:auto;max-width:560px"><div class="qtop"><b>🧑‍🏫 ${esc(t('tHomeT',{n:teacher.name}))}</b><span>${hhmm(seoulClock().min)}</span></div><div class="qbody">
     <div><div class="label">🙋 ${t('tReqT')}</div>${tReqs.length?`<ul class="treq">${tReqs.map(x=>`<li><span>${esc(x.student_name)} ${x.student_grade?`<span class="note">${esc(gl(x.student_grade))}</span>`:''} <span class="note">${hm(x.created_at)}</span></span><b class="${x.status}">${t(x.status==='ok'?'stOk':x.status==='no'?'stNo':reqExpired(x)?'stOver':'stWait')}</b></li>`).join('')}</ul>`:`<p class="note">${t('tReqNone')}</p>`}</div>
-    <div><div class="label">${t('tNowT')}</div><p class="note">${pn?esc(t('tNowClass',{p:periodName(pn.i),t:hhmm(pn.end)})):t('tNowFree')}</p></div>
-    <div><div class="label">${t('tStuT',{n:stu.length})}</div><button class="btn primary" id="tStuB" style="width:100%" ${stu.length?'':'disabled'}>${t('tStuB')}</button>${stu.length?'':`<p class="note">${t('tStuNone')}</p>`}</div>
+    <div><div class="label">${t('tNowT')}</div><p class="note">${lsGet('fm_lock_off')==='1'?t('tLockOffN'):pn?esc(t('tNowClass',{p:periodName(pn.i),t:hhmm(pn.end)})):t('tNowFree')}</p></div>
+    <div><div class="label">${t('tStuT',{n:stu.length})}</div><button class="btn primary" id="tStuB" style="width:100%" ${stu.length?'':'disabled'}>${t('tStuB')}</button>${stu.length?'':`<p class="note">${t('tStuNone')}</p>`}
+      <button class="btn" id="tDailyB" style="width:100%;margin-top:8px">${t('dB')}</button></div>
+    <div><div class="label">${t('tRepT',{n:tReports.filter(x=>x.status==='new').length})}</div>${tReports.length?`<ul class="treq">${tReports.map(x=>{const o=others.find(v=>v.id===x.target_id);const hid=tHidden.has(x.target_id);
+      return `<li style="flex-direction:column;align-items:stretch;gap:6px;${x.status==='done'?'opacity:.6':''}"><span><b>${o?esc(o.name):t('tGone')}</b>${hid?` <span class="gpill">${t('tHiddenBadge')}</span>`:''} <span class="note">${hm(x.created_at)}</span></span><span>${esc(x.text)}</span>
+        <span class="btnrow" style="margin:0">${x.target_id?`<button class="mini" data-thide="${esc(x.target_id)}" data-h="${hid?0:1}">${hid?t('tUnhide'):t('tHide')}</button>`:''}${x.status==='new'?`<button class="mini" data-rdone="${esc(x.id)}">${t('tRepDone')}</button>`:''}</span></li>`;}).join('')}</ul>`:`<p class="note">${t('tRepNone')}</p>`}</div>
     ${teacherListHTML()}
     <div class="btnrow"><button class="btn danger" id="tRevokeB" ${tReqs.some(x=>x.status==='ok'||(x.status==='wait'&&!reqExpired(x)))?'':'disabled'}>${revokeArm?t('tRevokeSure'):t('tRevoke')}</button><button class="btn" id="tLogout">${t('logoutB')}</button></div>
   </div></section>`;
   $('#tLogout').onclick=logoutSb;
+  if($('#tDailyB')) $('#tDailyB').onclick=openDaily;
+  $('#app').querySelectorAll('[data-thide]').forEach(b=>b.onclick=()=>{b.disabled=true;setHidden(b.dataset.thide,b.dataset.h==='1');});
+  $('#app').querySelectorAll('[data-rdone]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await sb.from('feedback').update({status:'done'}).eq('id',b.dataset.rdone);}catch(_){}loadReports();});
   if($('#tStuB')) $('#tStuB').onclick=()=>{tView='students';render();window.scrollTo({top:0});setTimeout(()=>{const i=$('#tSearch');if(i)i.focus();},30);};
   $('#tRevokeB').onclick=async()=>{
     if(!revokeArm){revokeArm=true;render();clearTimeout(renderTeacher.tm);renderTeacher.tm=setTimeout(()=>{revokeArm=false;if(teacher)render();},5000);return;}
@@ -1973,7 +2165,7 @@ async function startDb(d,id,opts){
       if(teacher){
         localProfile=false; profile=null; view='teacher'; gate=null;
         sb.rpc('teacher_unlock_code').then(r=>{tUnlock=(r&&r.data)||'';if(view==='teacher')render();});
-        loadTeachers(); startTeacherWatch();
+        loadTeachers(); startTeacherWatch(); loadReports(); setInterval(loadReports,30000);
       }
     }
     // 로그인하기 전에 이 기기에서 만든 이름표가 있으면, 서버에 없을 때 올려 줘요
